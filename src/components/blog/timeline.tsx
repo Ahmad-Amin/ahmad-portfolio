@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { FigureNote } from "@/components/blog/figure-note";
 
 interface TimelineProps {
   title: string;
@@ -67,13 +68,7 @@ export function Timeline({ title, items, note, source }: TimelineProps) {
           );
         })}
       </ol>
-      {(note || source) && (
-        <p className="mt-5 text-sm leading-relaxed text-muted">
-          {note}
-          {note && source ? " " : ""}
-          {source && <span>Source: {source}.</span>}
-        </p>
-      )}
+      <FigureNote note={note} source={source} />
     </figure>
   );
 }

@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { FigureNote } from "@/components/blog/figure-note";
 
 interface BarChartProps {
   title: string;
@@ -60,13 +61,7 @@ export function BarChart({ title, data, unit = "%", source, note }: BarChartProp
           </li>
         ))}
       </ol>
-      {(note || source) && (
-        <p className="mt-5 text-sm leading-relaxed text-muted">
-          {note}
-          {note && source ? " " : ""}
-          {source && <span>Source: {source}.</span>}
-        </p>
-      )}
+      <FigureNote note={note} source={source} />
     </figure>
   );
 }

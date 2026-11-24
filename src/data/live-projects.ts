@@ -47,9 +47,9 @@ export const liveProjects: LiveProject[] = [
   {
     slug: 'ai-expense-tracker',
     title: 'AI Expense Tracker',
-    tagline: "Track spending automatically — AI reads your receipts and bank SMS so you don't have to.",
+    tagline: "Track spending automatically — AI reads your receipts and bank alerts so you don't have to.",
     description:
-      'FinScan AI is a cross-platform expense tracker built with React Native and Expo. It uses AI to automatically parse spending from two sources: snap a photo of a receipt and GPT-4o-mini extracts the merchant, amount, and category, or let the app read incoming bank SMS alerts in the background (via a native Kotlin broadcast receiver) and auto-log transactions without opening the app. Beyond automatic capture, it supports multi-wallet balance tracking, weekly/monthly spending analytics with category breakdowns, configurable budgets with near-limit alerts, multi-currency support, biometric app lock, and a one-time premium unlock handled through RevenueCat. The backend is a set of serverless functions on Vercel that proxy receipt/SMS text to OpenAI for structured parsing.',
+      'FinScan AI is a cross-platform expense tracker built with React Native and Expo. It uses AI to automatically parse spending from two sources: snap a photo of a receipt and GPT-4o-mini extracts the merchant, amount, and category, or let the app read bank transaction alerts in the background, whether they arrive as SMS or as notifications from the banking app (SMS via a native Kotlin broadcast receiver), and auto-log transactions without opening the app, with your permission. Beyond automatic capture, it supports multi-wallet balance tracking, weekly/monthly spending analytics with category breakdowns, configurable budgets with near-limit alerts, multi-currency support, biometric app lock, and a one-time premium unlock handled through RevenueCat. The backend is a set of serverless functions on Vercel that proxy receipt and bank-alert text to OpenAI for structured parsing.',
     url: 'https://play.google.com/store/apps/details?id=com.anonymous.aiexpensetracker',
     platform: 'app',
     technologies: ['React Native', 'Expo', 'Expo Router', 'TypeScript', 'SQLite', 'Kotlin', 'OpenAI API', 'RevenueCat', 'Vercel'],

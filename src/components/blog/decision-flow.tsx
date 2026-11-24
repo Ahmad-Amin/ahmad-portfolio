@@ -1,4 +1,5 @@
 import { ArrowDown } from "lucide-react";
+import { FigureNote } from "@/components/blog/figure-note";
 
 interface DecisionFlowProps {
   title: string;
@@ -73,13 +74,7 @@ export function DecisionFlow({ title, steps, result, note, source }: DecisionFlo
           </div>
         </li>
       </ol>
-      {(note || source) && (
-        <p className="mt-5 text-sm leading-relaxed text-muted">
-          {note}
-          {note && source ? " " : ""}
-          {source && <span>Source: {source}.</span>}
-        </p>
-      )}
+      <FigureNote note={note} source={source} />
     </figure>
   );
 }

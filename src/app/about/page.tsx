@@ -254,7 +254,7 @@ export default function AboutPage() {
               ) : (
                 "FinScan AI"
               )}{" "}
-              uses the OpenAI API to turn receipts and bank messages into structured expense
+              uses the OpenAI API to turn receipts and bank alerts into structured expense
               records, and the assistant on this site runs on Claude through the Vercel AI SDK,
               with tool calling and streamed replies.
             </p>

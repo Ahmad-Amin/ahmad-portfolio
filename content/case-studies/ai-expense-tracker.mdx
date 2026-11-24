@@ -1,6 +1,6 @@
 ---
 title: "FinScan AI"
-tagline: "An expense tracker that reads your receipts and bank SMS for you, so your budget stays up to date without typing."
+tagline: "An expense tracker that reads your receipts and bank alerts for you, so your budget stays up to date without typing."
 project: "ai-expense-tracker"
 role: "Founder and mobile developer"
 date: "2026-10-01"
@@ -9,8 +9,8 @@ date: "2026-10-01"
 FinScan AI is a cross-platform expense tracker built with React Native and
 Expo, available on Google Play. Its core idea is that nobody keeps a budget up
 to date by typing every purchase by hand, so the app captures spending from
-two places people already have: a photo of a receipt, and the SMS alerts their
-bank already sends.
+two places people already have: a photo of a receipt, and the transaction alerts
+their bank already sends, as SMS or as notifications from its own app.
 
 <ScreenshotRow>
 
@@ -35,11 +35,12 @@ all.
 extracts the merchant, amount, date and category. Every receipt is also saved
 to a gallery for later reference.
 
-**Read bank SMS in the background.** Many banks text a transaction alert for
-every purchase. A native Kotlin broadcast receiver picks up incoming bank SMS
-in the background and logs the transaction automatically, without the app
-being opened. This is the fastest path, since the log stays accurate with no
-effort at all.
+**Read bank alerts in the background.** Many banks send a transaction alert for
+every purchase, either as an SMS or as a notification from their own app. With
+the user's permission, the app reads both kinds in the background and logs the
+transaction automatically, without the app being opened. A native Kotlin
+broadcast receiver picks up the incoming bank SMS. This is the fastest path,
+since the log stays accurate with no effort at all.
 
 <ScreenshotRow>
 
@@ -57,7 +58,7 @@ seconds, with categories, wallet selection and attachments.
 ## How parsing works
 
 The parsing step goes through a small set of serverless functions on Vercel.
-They forward the receipt or SMS content to the OpenAI API and return
+They forward the receipt or bank-alert content to the OpenAI API and return
 structured data (merchant, amount, category) to the app.
 
 ## Features around the capture
@@ -89,7 +90,7 @@ parsing, and removes the monthly limits. There is no subscription.
 ## Stack
 
 The app is built with React Native, Expo and Expo Router in TypeScript, with
-SQLite in the stack, a native Kotlin module for SMS, the OpenAI API for
+SQLite in the stack, a native Kotlin module for reading SMS alerts, the OpenAI API for
 parsing, RevenueCat for purchases, and Vercel for the serverless functions.
 
 ## Try it

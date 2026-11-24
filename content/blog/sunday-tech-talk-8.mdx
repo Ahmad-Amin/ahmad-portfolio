@@ -32,7 +32,18 @@ like fundamental science research and very long-horizon agentic work.**
 
 The headline is the price-performance claim. Microsoft says MAI Code 2 reaches **98% of
 GPT-6.1 Sol's performance at 40% of the cost**, and **96% of Claude Opus 5.5's at 5% of
-the cost**. The details matter:
+the cost**.
+
+<GroupedBars
+  title="MAI Code 2 compared with each reference model"
+  groups="vs GPT-6.1 Sol:98,40;vs Claude Opus 5.5:96,5"
+  series="Performance,Cost"
+  max="100"
+  note="The reference model is 100% on both. Code 2's cost is shown at its 50% promotional price."
+  source="Microsoft's own evaluations, from the MAI Code 2 announcement"
+/>
+
+The details matter:
 
 - The scores average four benchmarks, mostly run on Microsoft's own internal platform.
 - **Code 2's cost is shown at a 50% promotional price.** The real gap will be smaller.
@@ -129,6 +140,14 @@ read your gallery, because you tapped "allow" to upload one photo. But letting a
 for separate, specific consent and keep the feature off by default, even for people who
 already granted access.
 
+<Compare
+  title="Permission is not the same as consent"
+  left="What Android's permission covers|You tapped Allow to upload a photo.;The app is now able to read the gallery.;Technically permitted."
+  right="What the user agreed to|Picking one photo to share.;Not having the app browse the whole gallery to suggest posts.;The Garante: consent must be specific and informed."
+  verdict="The Garante fined Meta for the gap between the two."
+  source="The Garante's decision, as reported by The Next Web and PPC Land"
+/>
+
 A fact to keep straight: the decision did **not** determine whether gallery content was
 used to train AI. Meta denies it, and the Garante reserved the right to look separately
 at a newer 2026 cloud-processing feature. Don't read this as proof of secret AI training.
@@ -146,6 +165,11 @@ on the Garante's decision, and Android's [photo picker documentation](https://de
 
 JetBrains published its **State of Developer Ecosystem 2026** report, based on **28,945
 developers from 198 countries**, surveyed between May and July 2026.
+
+<Stats
+  items="28,945|developers surveyed;198|countries;59%|say AI helps them learn new technologies faster;46%|say their sense of code ownership has decreased because of AI"
+  source="JetBrains State of Developer Ecosystem 2026"
+/>
 
 One chart first: which languages developers plan to start using next.
 
@@ -203,15 +227,29 @@ projects and startups that didn't make it. It opens with two cases.
 sale, citing "significant legal, regulatory, and operational headwinds". It hasn't shut
 down: the platform stayed up while the court approved bidding procedures on November 4.
 Disney is the stalking-horse bidder for certain assets, reported at $20 million plus a
-non-exclusive license to the technology, with an auction set for December 1. **Ollie**,
-a privacy-focused family assistant launched in June 2026, said it would shut down on
-November 6. Its CEO wrote, "We got close, but ultimately couldn't keep up."
+non-exclusive license to the technology. **Ollie**, a privacy-focused family assistant
+launched in June 2026, said it would shut down on November 6. Its CEO wrote, "We got
+close, but ultimately couldn't keep up."
+
+<Timeline
+  title="Character.AI's court-supervised sale: key dates"
+  items="*Oct 12|Files a voluntary Chapter 11 to run a court-supervised sale.;Oct 13|Disney is named stalking-horse bidder for certain assets, reported at $20 million plus a non-exclusive license.;Nov 4|The court approves the bidding procedures.;Nov 18|Deadline for objections to the sale.;Nov 24|Bid deadline.;Dec 1|Auction, unless cancelled or adjourned.;*Dec 3 to 4|Sale hearing."
+  note="The schedule at the time of writing. It can change."
+  source="Character.AI's Chapter 11 update and TechCrunch"
+/>
 
 Why do AI products struggle in a boom? One reason is **cost per use**. A normal SaaS
 request queries a database. An AI request also runs a large model, every time. As an
-illustration (not Character.AI's real numbers): 10,000 daily users sending 20 requests
-each at $0.003 per request is $600 a day, or about $18,000 a month, before salaries or
-support. If revenue per user doesn't cover that, popularity becomes a bill.
+illustration, with made-up numbers rather than Character.AI's real ones:
+
+<Stats
+  title="How usage turns into a bill"
+  items="10,000|daily users;× 20|requests per user per day;× $0.003|cost per request;= $600|per day;≈ $18,000|per month"
+  columns="5"
+  note="Illustrative only, and before salaries, support or anything else."
+/>
+
+If revenue per user doesn't cover that, popularity becomes a bill.
 
 Another is **differentiation**. If your product is one feature of a third-party model,
 what happens when the model provider ships that feature itself? Lasting advantages tend

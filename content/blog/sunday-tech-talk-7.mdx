@@ -80,6 +80,13 @@ can start read-only, exploring dependencies and building a plan. Hydrogen then w
 edits, updates packages and runs tests. If it gets stuck, it hands the problem back to
 Carbon. Not every step needs the most expensive model.
 
+<ProcessFlow
+  title="How Orchestrator splits a task between two models"
+  steps="Carbon plans|Starts in a read-only phase to explore dependencies, resolve ambiguities and build a concrete plan.;Hydrogen executes|Takes over to write the edits, update packages and run tests."
+  loop="If Hydrogen hits friction, it hands the problem back to Carbon."
+  source="Google Antigravity"
+/>
+
 Google's number: on Terminal-Bench, Orchestrator reached **near-Carbon task success
 while using 24% less quota and finishing 19% faster**. Two cautions. These are Google's
 own results, and its two announcements cite different benchmark versions (4.0 in one,
@@ -166,6 +173,16 @@ DRAM on top of its chips instead of building memory into the processor, which sh
 the distance data travels. It also builds a compiler and rack-scale systems around the
 chips, which matters because hardware alone doesn't make a platform. Nvidia's strength
 is partly the CUDA software ecosystem, not only its chips.
+
+<Compare
+  title="The memory wall, simplified"
+  left="Memory beside the processor|Data has to travel further to reach the compute units.;The processor can end up waiting for data instead of calculating.;This waiting is the bottleneck called the memory wall."
+  right="DRAM stacked on top of the chip|Memory sits directly above the processor logic, so data travels a shorter distance.;Uses standard DRAM instead of memory built into the processor.;The speed claims come from the company and press reports, and nothing has shipped yet."
+  leftVisual="Memory -> Chip|Longer path for the data"
+  rightVisual="Memory / Chip|Shorter path for the data"
+  note="A simplified schematic, not to scale."
+  source="SiliconANGLE and TechCrunch"
+/>
 
 Can it challenge Nvidia? The claims about speed and energy savings come from the company
 and press reports. Nothing has shipped or been independently benchmarked yet, and the

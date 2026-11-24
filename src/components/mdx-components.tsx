@@ -5,6 +5,10 @@ import { QueryJourney } from '@/components/blog/query-journey';
 import { BarChart } from '@/components/blog/bar-chart';
 import { Timeline } from '@/components/blog/timeline';
 import { DecisionFlow } from '@/components/blog/decision-flow';
+import { Stats } from '@/components/blog/stats';
+import { GroupedBars } from '@/components/blog/grouped-bars';
+import { ProcessFlow } from '@/components/blog/process-flow';
+import { Compare } from '@/components/blog/compare';
 import { nodeText, slugifyHeading } from '@/lib/toc';
 
 // For portrait phone screenshots, which the full-width `img` below would blow
@@ -34,6 +38,14 @@ export const mdxComponents: MDXComponents = {
   Timeline,
   // Yes/no "does this apply to me?" chart: <DecisionFlow title="..." steps="Question|If no;..." result="..." />
   DecisionFlow,
+  // Big-number cards: <Stats items="28,945|developers;198|countries" />
+  Stats,
+  // Several bars per group (e.g. performance vs cost): <GroupedBars title="..." groups="A:98,40" series="Performance,Cost" />
+  GroupedBars,
+  // Left-to-right steps with arrows and an optional return path: <ProcessFlow title="..." steps="Name|Text;Name|Text" loop="..." />
+  ProcessFlow,
+  // Two sides with optional mini diagrams: <Compare title="..." left="Heading|point;point" right="Heading|point;point" />
+  Compare,
   h2: ({ children, ...props }) => (
     <h2
       id={slugifyHeading(nodeText(children))}

@@ -71,6 +71,97 @@ means when every answer is yes.
 - `result`: the outcome when everything is "yes".
 - Good for: vulnerability checks, "should I upgrade?" guides, migration prerequisites.
 
+## GroupedBars
+
+Several bars per group, for "this versus that" numbers such as performance against cost. All
+bars share one scale and start at zero. The series name is written beside each bar, so colour
+is not the only way to tell them apart.
+
+```mdx
+<GroupedBars
+  title="MAI Code 2 compared with each reference model"
+  groups="vs GPT-6.1 Sol:98,40;vs Claude Opus 5.5:96,5"
+  series="Performance,Cost"
+  max="100"
+  note="The reference model is 100% on both."
+  source="Microsoft's own evaluations"
+/>
+```
+
+- `groups`: `Label:value,value` entries separated by semicolons, with one value per series.
+- `series`: names in the same order as the values, comma separated (up to 4 colours).
+- `max`: the value that fills a whole bar, as a string. Use `"100"` for percentages of a
+  reference; it defaults to the largest value.
+
+## Stats
+
+A row of big-number cards for headline figures, or a worked calculation when the values carry
+operators.
+
+```mdx
+<Stats
+  items="28,945|developers surveyed;198|countries;59%|learn new technologies faster"
+  source="JetBrains State of Developer Ecosystem 2026"
+/>
+
+<Stats
+  title="How usage turns into a bill"
+  items="10,000|daily users;× 20|requests per user per day;× $0.003|cost per request;= $600|per day;≈ $18,000|per month"
+  columns="5"
+  note="Illustrative only."
+/>
+```
+
+- `items`: `Value|Label` entries separated by semicolons.
+- `columns`: cards per row on wider screens, 2 to 5, as a string. It defaults to the number
+  of cards (maximum 4). Phones always show two per row. `title` is optional.
+
+## ProcessFlow
+
+Steps left to right (top to bottom on phones) with arrows between them and an optional "goes
+back" note. For yes/no branching, use DecisionFlow instead.
+
+```mdx
+<ProcessFlow
+  title="How Orchestrator splits a task between two models"
+  steps="Carbon plans|Explores the code and builds a plan.;Hydrogen executes|Writes the edits and runs tests."
+  loop="If Hydrogen hits friction, it hands the problem back to Carbon."
+  source="Google Antigravity"
+/>
+```
+
+- `steps`: `Name|What it does`, separated by semicolons, in order. 2 to 4 steps fit best.
+- `loop`: optional return path, shown under the steps.
+
+## Compare
+
+Two things side by side (stacked on phones) with an optional mini diagram and a takeaway.
+
+```mdx
+<Compare
+  title="Permission is not the same as consent"
+  left="What the permission covers|Point one.;Point two."
+  right="What the user agreed to|Point one.;Point two."
+  verdict="The regulator fined the gap between the two."
+  source="The regulator's decision"
+/>
+
+<Compare
+  title="The memory wall, simplified"
+  left="Memory beside the processor|Data travels further."
+  right="DRAM stacked on top of the chip|Data travels a shorter distance."
+  leftVisual="Memory -> Chip|Longer path for the data"
+  rightVisual="Memory / Chip|Shorter path for the data"
+  note="A simplified schematic, not to scale."
+/>
+```
+
+- `left` / `right`: `Heading|point;point;point`.
+- `leftVisual` / `rightVisual` (optional): `A -> B|caption` draws two blocks far apart with a
+  long arrow, `A / B|caption` stacks them touching. They are decoration, so say what they
+  show in the caption or points.
+- `verdict` (optional): a one-line takeaway under both sides.
+
 ## Also available
 
 - `<ScreenshotRow>` for portrait phone screenshots side by side (see `mdx-components.tsx`).
