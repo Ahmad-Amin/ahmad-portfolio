@@ -2,6 +2,9 @@ import type { ComponentProps, ReactNode } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { Panel } from '@/components/panel';
 import { QueryJourney } from '@/components/blog/query-journey';
+import { BarChart } from '@/components/blog/bar-chart';
+import { Timeline } from '@/components/blog/timeline';
+import { DecisionFlow } from '@/components/blog/decision-flow';
 import { nodeText, slugifyHeading } from '@/lib/toc';
 
 // For portrait phone screenshots, which the full-width `img` below would blow
@@ -25,6 +28,12 @@ export const mdxComponents: MDXComponents = {
   ScreenshotRow,
   // Click-through animation of a SELECT's journey; add new animations the same way.
   QueryJourney,
+  // Horizontal bar chart from "Label:value" pairs: <BarChart title="..." data="Rust:10,Go:8" />
+  BarChart,
+  // Vertical timeline: <Timeline title="..." items="When|What;*When|What" />
+  Timeline,
+  // Yes/no "does this apply to me?" chart: <DecisionFlow title="..." steps="Question|If no;..." result="..." />
+  DecisionFlow,
   h2: ({ children, ...props }) => (
     <h2
       id={slugifyHeading(nodeText(children))}

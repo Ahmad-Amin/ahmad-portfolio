@@ -84,6 +84,15 @@ Your risk depends on the details:
   wild. A proof of concept exists for the memory corruption, but not a universal
   exploit.
 
+Put together, here's a quick way to check a system:
+
+<DecisionFlow
+  title="Is this system exposed to Java4Shell?"
+  steps="Do you run Java 17, 21, 25 or 27 (including OpenJDK-based builds), or an Oracle Java 8 performance build?|Not on the vulnerable path. Standard OpenJDK 8 and 11 don't use it.;Is it older than the fixed releases (17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1)?|Already patched. Check that your containers really run the patched version.;Does it run on x86-64 CPUs with AVX-512 VBMI (Intel Ice Lake or later, AMD Zen 4 or later)?|ARM64 and older x86 CPUs don't take this path. Patch on your normal schedule.;Can untrusted input reach the basic or URL Base64 decoder (Base64.getDecoder or getUrlDecoder)?|Lower risk, since the MIME decoder isn't affected. Patch anyway."
+  result="Exposed. Patch now, internet-facing systems first, restart the JVMs, and use the CERT-EU workaround if you can't patch yet."
+  source="CISA, CERT-EU and Group-IB"
+/>
+
 The fix is to patch. Updating your Maven dependencies won't help, since the flaw is in
 the JDK. CISA says to find every JDK, including those bundled in containers and
 appliances, and to patch internet-facing systems first. CERT-EU adds that you should
@@ -138,9 +147,31 @@ on the Garante's decision, and Android's [photo picker documentation](https://de
 JetBrains published its **State of Developer Ecosystem 2026** report, based on **28,945
 developers from 198 countries**, surveyed between May and July 2026.
 
-Per TechRepublic's coverage, the languages developers most plan to adopt in the next
-six months are **Rust (10%), Go (8%) and Python (5%)**. That measures intent, not
-current usage, but it shows interest in performance, concurrency and memory safety.
+One chart first: which languages developers plan to start using next.
+
+<BarChart
+  title="Languages developers plan to adopt in the next six months"
+  data="Rust:10,Go:8,Python:5"
+  note="Share of respondents who intend to adopt the language, not current usage. The report ranks five languages; the top three are shown."
+  source="JetBrains State of Developer Ecosystem 2026, as reported by TechRepublic"
+/>
+
+What do these figures actually say?
+
+- **It's intent, not usage.** The question is which language you plan to start using. A
+  language most developers already use has few people left to "adopt" it, which probably
+  explains part of why Python sits at 5%. It doesn't mean Python is fading.
+- **Small percentages are big groups.** With 28,945 respondents, 10% is roughly 2,900
+  developers, 8% roughly 2,300 and 5% roughly 1,400. That's rough arithmetic assuming
+  the shares are of all respondents.
+- **Plans aren't a forecast.** Intent doesn't always turn into adoption, so read the
+  ranking, not the exact gaps.
+
+Rust and Go are both common choices for infrastructure, backend services, command-line
+tools and cloud systems, where performance, concurrency and memory safety matter. That
+fits recent stories in this series: Discord rebuilding its apps in Rust in
+[episode six](/blog/sunday-tech-talk-6), and Anthropic's reported Python-to-Rust
+migration of a production service in [episode seven](/blog/sunday-tech-talk-7).
 
 The AI findings are more useful. Nearly three-quarters of developers report higher
 productivity, and 59% say AI helps them learn new technologies faster. But JetBrains

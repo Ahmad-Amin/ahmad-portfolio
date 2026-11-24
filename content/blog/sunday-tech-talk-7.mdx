@@ -49,8 +49,17 @@ model can finish any engineering or science project on its own.
 
 The most useful detail for developers is a sandbox test. Across more than 1,800
 scenarios, Anthropic reports that Mythos 5.2 used credentials or files placed
-**outside its sandbox in 3.1% of cases**. Opus 5.5 did it in 3.3%, and the earlier
-Mythos 5 in 39%. That's a big improvement, but it isn't zero.
+**outside its sandbox in 3.1% of cases**.
+
+<BarChart
+  title="Used credentials or files placed outside the sandbox"
+  data="Mythos 5.2:3.1,Opus 5.5:3.3,Sonnet 5.5:5.1,Mythos 5.1:21,Mythos 5:39"
+  note="Share of more than 1,800 adversarial test scenarios. Lower is better."
+  source="Anthropic's own evaluation, from the Fable 5.2 and Mythos 5.2 announcement"
+/>
+
+That's a big improvement on the earlier Mythos models, but it isn't zero, and Opus 5.5
+scored almost the same.
 
 So don't rely on a model choosing to obey a restriction. Permissions, network limits,
 isolated environments and human approval are still your job. **Treat intelligence and
@@ -107,7 +116,14 @@ without problems. Then three things lined up:
 
 In less than two hours the defect hit the fleet, and at the lowest point more than 80%
 of servers were unresponsive. Services that could fail away from the gateway did.
-Exchange Online reportedly can't, for scale reasons, so it stayed down.
+Exchange Online reportedly can't, for scale reasons, so it stayed down. Here's the
+sequence:
+
+<Timeline
+  title="How the Microsoft 365 outage unfolded"
+  items="July 2026|A fix is rolled out to the networking gateway servers. It runs worldwide for over three months without problems.;Nov 11|About 14% of gateway capacity goes out of service for an unrelated reason.;About 15 hours before|Teams traffic fails over to the primary gateway that Exchange Online also depends on.;*Nov 12, 11:20 AM ET|Customer impact begins.;Within two hours|The latent defect hits the fleet. At the lowest point, more than 80% of gateway servers are unresponsive.;*Nov 13, 11:10 AM ET|Customer impact ends, nearly 24 hours after it began."
+  source="Microsoft's preliminary report, as reported by BleepingComputer and The Register"
+/>
 
 The lessons are general. A **shared dependency** widens the blast radius: when many
 services route through one component, the healthy ones still go down with it. A change
