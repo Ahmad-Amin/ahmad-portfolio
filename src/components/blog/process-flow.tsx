@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { ArrowDown, ArrowRight, Undo2 } from "lucide-react";
 import { FigureNote } from "@/components/blog/figure-note";
 
@@ -33,17 +34,21 @@ function parseSteps(steps: string): Step[] {
     .filter((step): step is Step => step !== null);
 }
 
-// A left-to-right process (top-to-bottom on phones) with arrows between the steps and an
+// A process with arrows between the steps (left to right for two or three steps on wider screens,
+// otherwise top to bottom) and an
 // optional "goes back" note. Server component, no script. It is an ordered list of steps, so
 // it reads the same without the arrows. For yes/no branching use DecisionFlow instead.
 export function ProcessFlow({ title, steps, loop, note, source }: ProcessFlowProps) {
   const parsed = parseSteps(steps);
   if (parsed.length === 0) return null;
+  // Two or three steps sit side by side on wider screens. Four or more would make narrow, tall
+  // cards, so they stay stacked top to bottom everywhere.
+  const sideBySide = parsed.length <= 3;
 
   return (
     <figure className="mt-8 rounded-xl border border-border bg-surface p-4 sm:p-6">
       <figcaption className="text-base font-semibold text-foreground">{title}</figcaption>
-      <ol className="mt-5 flex list-none flex-col items-stretch p-0 md:flex-row">
+      <ol className={clsx("mt-5 flex list-none flex-col items-stretch p-0", sideBySide && "md:flex-row")}>
         {parsed.map((step, index) => (
           <li key={step.name} className="contents">
             <div className="flex-1 rounded-lg border border-border bg-background/60 p-3 sm:p-4">
@@ -59,9 +64,12 @@ export function ProcessFlow({ title, steps, loop, note, source }: ProcessFlowPro
               <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{step.text}</p>
             </div>
             {index < parsed.length - 1 && (
-              <span className="flex items-center justify-center py-2 text-muted md:px-2 md:py-0" aria-hidden="true">
-                <ArrowDown className="size-5 md:hidden" />
-                <ArrowRight className="hidden size-5 md:block" />
+              <span
+                className={clsx("flex items-center justify-center py-2 text-muted", sideBySide && "md:px-2 md:py-0")}
+                aria-hidden="true"
+              >
+                <ArrowDown className={clsx("size-5", sideBySide && "md:hidden")} />
+                {sideBySide && <ArrowRight className="hidden size-5 md:block" />}
               </span>
             )}
           </li>

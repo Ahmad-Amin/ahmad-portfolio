@@ -118,8 +118,8 @@ operators.
 
 ## ProcessFlow
 
-Steps left to right (top to bottom on phones) with arrows between them and an optional "goes
-back" note. For yes/no branching, use DecisionFlow instead.
+Steps with arrows between them and an optional "goes back" note. Two or three steps run left to
+right on wider screens; four or more stack top to bottom everywhere, so the cards stay readable. For yes/no branching, use DecisionFlow instead.
 
 ```mdx
 <ProcessFlow
@@ -130,7 +130,7 @@ back" note. For yes/no branching, use DecisionFlow instead.
 />
 ```
 
-- `steps`: `Name|What it does`, separated by semicolons, in order. 2 to 4 steps fit best.
+- `steps`: `Name|What it does`, separated by semicolons, in order. Keep it to 5 steps or fewer.
 - `loop`: optional return path, shown under the steps.
 
 ## Compare

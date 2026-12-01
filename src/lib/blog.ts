@@ -106,6 +106,9 @@ export function formatPostDate(date: string): string {
     month: "long",
     day: "numeric",
     year: "numeric",
+    // The date is parsed as UTC midnight, so format it in UTC too. Otherwise a machine west of
+    // UTC shows the day before.
+    timeZone: "UTC",
   });
 }
 
