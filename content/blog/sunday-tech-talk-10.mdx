@@ -1,0 +1,258 @@
+---
+title: "Sunday Tech Talk #10: Post-Quantum Crypto, Amazon Ergo, Apple vs OpenAI and Meta's Scam Ads"
+date: "2026-12-06"
+excerpt: "Sunday Tech Talk #10: AI labs and the post-quantum push, Amazon's Ergo and Trainium3SR, Apple's suit against OpenAI and the EU's case on Meta's scam ads."
+tags: ["sunday-tech-talk", "ai", "security", "cloud", "regulation"]
+series: "sunday-tech-talk"
+seriesOrder: 10
+---
+
+Welcome to episode ten of **Sunday Tech Talk**. This week has a cryptography warning that
+involves AI labs and governments, Amazon's re:Invent announcements, an escalating legal
+fight between Apple and OpenAI, and a preliminary EU finding against Meta.
+
+The common thread: **the hard problems around AI are shifting from "can it do the task?"
+to cost, security and accountability.**
+
+## AI labs and the post-quantum push
+
+On December 2, the White House's national cyber office, the NSA and CISA issued a joint
+statement. It says AI companies have disclosed discoveries that affect the security of
+some cryptography in use today, that these advances "do not present an immediate and
+widespread threat", and that industry and government should "expeditiously upgrade"
+their infrastructure. The UK's NCSC advised urgent migration the same day.
+
+<Timeline
+  title="How the week unfolded"
+  items="*Dec 2|The White House's national cyber office, the NSA and CISA say AI companies have disclosed discoveries that affect some cryptography in use, and ask for fast upgrades. The UK NCSC advises urgent migration.;Dec 2 to 3|Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle publicly back the guidance, according to press reports.;Dec 3|Germany's BSI sees no immediate, large-scale threat but says it cannot reliably rule one out.;*Dec 5|OpenAI and Anthropic say their researchers separately found weaknesses in some of the cryptography that protects the internet, and that these do not affect NIST's post-quantum standards."
+  note="The eight-company statement is reported secondhand, and its exact date varies between sources."
+  source="CISA, the UK NCSC, Germany's BSI, and OpenAI and Anthropic's joint statement"
+/>
+
+What do we know? OpenAI and Anthropic say their researchers found weaknesses while testing
+unreleased models, that the weaknesses are "in the underlying mathematics and have always
+existed", and that they reported them to the US government and are not publishing their
+methods. They say the findings **don't affect NIST's post-quantum standards** because those
+rely on different math, and that they're not an immediate threat to the public.
+
+What don't we know? **Which algorithms are affected.** No statement names them. Press
+coverage is also mixed on how this relates to Anthropic's separate published research on
+lattice cryptography, which the labs say is unrelated. Treat "no immediate threat" as the
+companies' and agencies' own assessment. The takeaway: the weaknesses were found by AI-lab
+researchers while testing models, they weren't created by AI, and AI is clearly becoming a
+tool for cryptographic research.
+
+**Post-quantum cryptography (PQC)** means algorithms designed to resist both classical and
+quantum computers. Unlike quantum cryptography, they run on ordinary hardware. NIST
+published the first three standards in August 2024:
+
+<Stats
+  title="NIST's post-quantum standards"
+  items="ML-KEM|FIPS 203, agrees a shared secret key over a public channel;ML-DSA|FIPS 204, digital signatures;SLH-DSA|FIPS 205, hash-based digital signatures"
+  columns="3"
+  source="NIST"
+/>
+
+NIST says they "can and should be put into use now", and plans to deprecate and remove
+quantum-vulnerable algorithms by 2035. The UK NCSC wants high-priority actions done by 1
+January 2031. Germany's BSI suggests three steps as soon as possible: take an inventory
+of where you use cryptography, assess the risk, then start with the priorities. It adds
+that timelines might need to shrink significantly if AI keeps progressing.
+
+For developers, the practical work is **cryptographic agility**: don't hardcode
+algorithms, know which of your systems use RSA or elliptic curves (TLS, signatures,
+tokens, stored data), check whether your libraries and vendors support the new standards,
+and start with long-lived secrets and devices that are hard to update. Encryption isn't
+disappearing. The question is how fast your infrastructure can change.
+
+**Sources:** [CISA's joint statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities),
+[Anthropic](https://www.anthropic.com/news/joint-statement-cryptography) and
+[OpenAI's statement](https://openai.com/index/joint-statement-recent-advances-cryptography/),
+the [UK NCSC](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography)
+and [NIST](https://csrc.nist.gov/projects/post-quantum-cryptography). I couldn't open the
+NSA's own release.
+
+## Amazon at re:Invent: Ergo, Trainium3SR and Claude on-premises
+
+At re:Invent (November 30 to December 4), Amazon announced things at three layers of the
+AI stack: a model, a chip and a deployment option.
+
+### Ergo, an open-weights model
+
+On December 1, Amazon released **Ergo**, a "fast, cost-effective frontier open-weights
+model for software engineering and agentic workflows". It runs at over 400 output tokens
+per second on Amazon Bedrock and is available in Kiro. Amazon says it ranks first among US
+open-weights models on all seven coding benchmarks it reports, though it's second on
+DeepSWE, behind Kimi K3.1 Pro (74.2 against 77.9).
+
+Amazon's own numbers also show the trade-off. On its internal AI SWE benchmark, Ergo
+trails the closed frontier models, and Amazon reports it averages 14.3 minutes and $1.41
+per task.
+
+<BarChart
+  title="Amazon's internal AI SWE benchmark"
+  data="Ergo:65.4,GPT-6 Astra:80.8,Opus 5.5:85.3"
+  unit=""
+  note="Higher is better. FMR-Bench is Amazon's own benchmark and these are Amazon's runs."
+  source="Amazon's Ergo announcement"
+/>
+
+"Open weights" means you can download and run the trained model, which helps with
+self-hosting, fine-tuning and less reliance on a vendor's API. It doesn't mean the training
+data, pipeline or code is public. Amazon's page doesn't state Ergo's architecture. One
+outlet reports 1.1 trillion parameters with 55 billion active, which would point to a
+**Mixture-of-Experts (MoE)** design, but treat that as unconfirmed:
+
+<Compare
+  title="Dense model vs Mixture-of-Experts, simplified"
+  left="Dense model|Every parameter takes part in every token.;Compute per token grows with the size of the model."
+  right="Mixture-of-Experts|A router sends each token to a few specialist experts.;Only a fraction of the parameters are active per token.;All the experts still have to be stored in memory."
+  note="A general description of the technique, not a statement about Ergo."
+/>
+
+### Trainium3SR, a chip for the decode step
+
+LLM inference has two phases. **Prefill** processes your whole prompt at once and builds the
+internal state the model needs. **Decode** then generates the answer one token at a time,
+reusing that state, and tends to be limited by how fast memory can feed the chip. Amazon's
+Trainium3SR splits them: Trainium3 handles prefill, and the new chip takes over decode.
+
+<ProcessFlow
+  title="Splitting LLM inference across two chips"
+  steps="Prefill on Trainium3|Processes the whole prompt at once and builds the internal state the model needs.;Decode on Trainium3SR|Generates the answer one token at a time, reusing that state, on a new SRAM-based chip."
+  note="Simplified. Amazon's page doesn't say what the SR stands for."
+  source="Amazon's Trainium3SR announcement"
+/>
+
+<Stats
+  title="Ergo's output speed, according to Amazon"
+  items="400+|tokens per second on Trainium3;2,200|tokens per second on Trainium3 plus Trainium3SR;nearly 5x|Amazon's claimed speedup"
+  columns="3"
+  note="Amazon's own figures, not independently measured. Trainium3SR is in limited preview."
+/>
+
+SRAM is fast but small, which is why chip designers weigh on-chip SRAM against stacked
+DRAM, as with Fractile in [episode seven](/blog/sunday-tech-talk-7). Amazon also says
+Trainium4 will deliver 10x the compute of Trainium3, in the second half of 2027.
+
+### Claude on-premises
+
+On December 2, AWS and Anthropic announced that **AWS AI Factories** now delivers Claude
+models on-premises through Bedrock, "with inference running inside customers' own data
+centers for the first time". AWS deploys and operates the system, the customer provides
+space and power, and the hardware is Trainium and NVIDIA GPUs. This targets regulated
+organizations such as banks and energy companies that have strict data-control rules. AWS
+says model providers don't have access to customer content.
+
+What's unclear: Amazon's page doesn't say whether it's generally available, Anthropic's
+newsroom doesn't list the announcement, and nothing says Claude's weights are being
+released. This is managed deployment, not an open release.
+
+**Sources:** Amazon's announcements for [Ergo](https://www.aboutamazon.com/amazon-ergo),
+[Trainium3SR](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip)
+and [Claude on-premises](https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents).
+The architecture and speed details beyond Amazon's pages come from secondary outlets.
+
+## Apple vs OpenAI
+
+Apple is suing OpenAI, its hardware company io Products and former Apple employees over
+alleged trade secret theft. Its amended complaint raises the number of alleged trade
+secrets to **at least 481**, which Apple calls "the tip of the iceberg". Per press reports
+of the filing, they include product mock-ups, component-level costs, pricing and
+strategy, and employee compensation data. OpenAI bought io, the company Jony Ive founded,
+for about $6.5 billion.
+
+OpenAI denies the theft and filed counterclaims on November 27, reportedly accusing Apple
+of obtaining its confidential information and pressuring suppliers. Apple denies those and
+calls them a distraction.
+
+<Timeline
+  title="Apple v OpenAI so far"
+  items="*Jul 2026|Apple sues OpenAI, io Products and former employees over alleged trade secret theft.;*Nov 27|OpenAI files counterclaims in federal court in Northern California.;Nov 30 to Dec 1|Apple files an amended complaint with at least 481 alleged trade secrets.;Dec 3|The court has not yet ruled on Apple's request to amend."
+  note="These are allegations, not findings."
+  source="Press reports of the court filings"
+/>
+
+Why does OpenAI want hardware? Devices designed around AI could give it a direct
+relationship with consumers instead of living inside someone else's phone and browser,
+which puts it in competition with Apple's integrated ecosystem.
+
+The lesson for engineers is the line between expertise and confidential information:
+
+<Compare
+  title="Expertise vs confidential information"
+  left="Generally yours to take|Your experience and technical know-how;Skills and knowledge that are publicly available"
+  right="Often legally protected|Confidential source code;Internal architecture documents;Unreleased product designs;Proprietary algorithms;Sensitive business information"
+  verdict="Where the line sits depends on your contract and local law. This is general information, not legal advice."
+/>
+
+For companies, **offboarding is a security process**: revoke credentials promptly, limit
+access by role, and use data loss prevention and device management to watch for
+unauthorized transfers. I couldn't open the court filing or Reuters, so the details above
+rest on secondary reports such as [Wisevoter's summary](https://wisevoter.com/world/us/2026/12/03/apple-amends-trade-secrets-suit-openai).
+
+## Meta and the EU's scam-ad case
+
+On December 3, the European Commission preliminarily found that Meta breached the Digital
+Services Act (DSA) over scam ads on Facebook and Instagram. The findings focus on Meta's
+**risk assessment and mitigation measures**. The Commission says "millions of these
+deceptive advertisements have generated billions of impressions in the European Union",
+including AI-generated or manipulated images of public figures supposedly promoting
+investments. Press reports add that Meta didn't do enough to detect fake accounts posting
+scam ads in volume or give users adequate ways to report them. The Commission wants
+measures such as advertiser verification, easier reporting and training for human
+reviewers.
+
+Meta says it "firmly rejects" the findings, and reports removing 16 million accounts tied
+to scam centers and over 159 million scam ads in the past year. These are preliminary
+findings: Meta can reply, and no fine has been imposed. The DSA allows fines of up to **6%
+of worldwide annual turnover**.
+
+Technically, moderating ads is a large-scale classification problem with four outcomes:
+
+| Outcome | What it means |
+|---|---|
+| True positive | A fraudulent ad is correctly rejected. |
+| True negative | A legitimate ad is correctly approved. |
+| False positive | A legitimate ad is wrongly rejected. |
+| False negative | A fraudulent ad is wrongly approved. |
+
+False positives hurt legitimate advertisers, and false negatives expose users to scams.
+At scale, even a good system misses a lot:
+
+<Stats
+  title="Why 99% detection still misses a lot (an illustration)"
+  items="1,000,000|ads reviewed per day;× 5%|are fraudulent;= 50,000|fraudulent ads per day;× 1%|slip through;= 500|missed per day, about 182,500 a year"
+  columns="5"
+  note="Made-up numbers to show the scale effect, not Meta's data."
+/>
+
+Generative AI makes convincing scam content cheaper to produce, so detection has to be
+accurate, transparent and accountable without blocking legitimate businesses.
+
+**Sources:** the [Commission's announcement](https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failure-protect-instagram-and),
+[Notebookcheck's report](https://www.notebookcheck.net/Facebook-and-Instagram-EU-says-Meta-fails-to-stop-scam-ads.1469043.0.html)
+and the [DSA text](https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng) for the fine limit.
+
+## The bigger picture
+
+- **Post-quantum crypto:** AI labs are now surfacing cryptographic weaknesses, so
+  migration plans need to start with an inventory.
+- **Amazon:** competition is moving to cost per token, speed and where models run.
+- **Apple v OpenAI:** talent, trade secrets and hardware are now part of the AI race.
+- **Meta:** accuracy at scale, and regulators' view of "enough", decide who's liable.
+
+Building powerful systems is only half the job. Making them secure, accountable and
+affordable is the other half.
+
+## Watch the episode
+
+I go deeper into all four stories in the full video.
+
+**YouTube:** [Watch Sunday Tech Talk #10](https://youtu.be/WeAeVU54Lu0)
+
+**Previous episode:** [Sunday Tech Talk #9](/blog/sunday-tech-talk-9)
+
+*Sunday Tech Talk is a weekly series covering important developments across AI,
+software engineering, infrastructure, developer tools, Big Tech and the wider
+technology industry.*
