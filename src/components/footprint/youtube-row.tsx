@@ -1,4 +1,4 @@
-import { getChannelStats, getLatestVideos, TECHWITHSWAG_CHANNEL_ID } from "@/lib/youtube";
+import { getChannelStats, getTopVideos, TECHWITHSWAG_CHANNEL_ID } from "@/lib/youtube";
 import { Panel } from "@/components/panel";
 
 // Matches YouTube's own display convention: ~3 significant figures with a
@@ -32,7 +32,7 @@ function formatDate(iso: string): string {
 
 export async function YoutubeRow() {
   const [videos, stats] = await Promise.all([
-    getLatestVideos(TECHWITHSWAG_CHANNEL_ID),
+    getTopVideos(TECHWITHSWAG_CHANNEL_ID),
     getChannelStats(TECHWITHSWAG_CHANNEL_ID),
   ]);
 
@@ -71,7 +71,11 @@ export async function YoutubeRow() {
       )}
 
       {videos && videos.length > 0 && (
-        <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <p className="mt-8 text-xs font-semibold tracking-wide text-muted uppercase">Most watched</p>
+      )}
+
+      {videos && videos.length > 0 && (
+        <ul className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {videos.map((video) => (
             <li key={video.id}>
               <a href={video.url} target="_blank" rel="noopener noreferrer" className="group block">
